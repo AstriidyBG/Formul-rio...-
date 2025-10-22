@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Formulário Oficial - Família PkB</title>
+<style>
+/* ========== ESTILO BASE ========== */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&display=swap');
+
+:root {
+  --bg1: #0d0d0d;
+  --bg2: #1a1a1a;
+  --text: #e6e6e6;
+  --brand: #d4af37; /* Ouro */
+  --brand-2: #b59125;
+  --warn: #e74c3c; /* Vermelho */
+  --muted: #aaa;
+  --card: #141414;
+  --chip: #222;
+  --soft: #333;
+  --shadow: rgba(0, 0, 0, 0.5);
+}
+body {
+  font-family: "Poppins", "Segoe UI", sans-serif;
+  background: linear-gradient(135deg, var(--bg1), var(--bg2));
+  color: var(--text);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 30px 15px;
+  overflow-x: hidden;
+}
+
+/* ========== CABEÇALHO (MELHORADO) ========== */
+header {
+  text-align: center;
+  margin-bottom: 30px;
+  animation: fadeInDown 0.8s ease;
+}
+header h1 {
+  font-size: clamp(2.5rem, 6vw, 3.8rem); /* Responsividade no tamanho */
+  font-weight: 900;
+  background: linear-gradient(90deg, #ffd700, #fff, #d4af37); /* Ouro mais vibrante */
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  text-shadow: 0 0 10px rgba(255, 215, 0, 0.4); /* Sombra suave de ouro */
+  letter-spacing: 1px;
+}
+header p {
+  font-size: clamp(0.9rem, 3vw, 1.1rem);
+  color: var(--muted);
+  margin-top: 8px;
+  font-style: italic;
+}
+
+/* ========== CONTAINER ========== */
+.container {
+  background: var(--card);
+  border-radius: 20px;
+  box-shadow: 0 8px 25px var(--shadow);
+  max-width: 680px;
+  width: 100%;
+  padding: 30px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  animation: fadeInUp 0.9s ease;
+}
+
+/* ========== CARDS ========== */
+.card {
+  background: var(--chip);
+  border-radius: 14px;
+  padding: 18px 20px;
+  box-shadow: 0 3px 8px rgba(0,0,0,.35);
+  transition: all .3s ease;
+  border-left: 5px solid var(--brand-2);
+}
+.card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  cursor: pointer;
+  user-select: none;
+}
+.card-title {
+  font-weight: 700;
+  font-size: 1.25rem;
+}
+.card-toggle { 
+  opacity: .8; 
+  font-weight: 900;
+  font-size: 1.2rem;
+}
+.card-content { margin-top: 15px; display: none; }
+.card.open .card-content { display: block; }
+
+/* ========== INPUTS ========== */
+label { display:block; font-weight: 600; margin-top: 15px; color: var(--text); }
+input, textarea {
+  width: 100%;
+  padding: 12px 14px;
+  margin-top: 6px;
+  border-radius: 12px;
+  border: 1.5px solid #444;
+  background: #0d0d0d;
+  color: var(--text);
+  font-size: 1rem;
+  transition: all 0.3s;
+}
+input:focus, textarea:focus {
+  border-color: var(--brand);
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(212,175,55,0.25);
+}
+
+/* Chips */
+.radio-group { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 10px; }
+.chip input { display:none; }
+.chip label {
+  background: #1e1e1e;
+  padding: 10px 16px;
+  border-radius: 14px;
+  cursor: pointer;
+  transition: all .2s ease;
+  font-weight: 600;
+  border: 1.5px solid #333;
+}
+.chip input:checked + label {
+  background: var(--brand);
+  color: #000;
+  border-color: var(--brand);
+  box-shadow: 0 0 0 1px #000;
+}
+
+/* ========== BOTÕES ========== */
+.btn {
+  border: none;
+  border-radius: 14px;
+  padding: 15px 0;
+  font-weight: 700;
+  font-size: 1.1rem;
+  cursor: pointer;
+  transition: 0.2s;
+  letter-spacing: 0.5px;
+}
+.btn-primary {
+  background: var(--brand);
+  color: #000;
+  box-shadow: 0 5px 15px rgba(212,175,55,0.4);
+  margin-top: 10px;
+}
+.btn-primary:hover { filter: brightness(1.1); transform: translateY(-1px); }
+.btn-copy {
+  background: var(--brand-2);
+  color: #000;
+  display: none;
+  margin-top: 12px;
+}
+
+/* ========== RESULTADO ========== */
+pre.result {
+  margin-top: 18px;
+  background: #000;
+  padding: 20px;
+  border-radius: 14px;
+  border: 2px solid var(--brand);
+  white-space: pre-wrap;
+  font-family: monospace;
+  font-size: 1rem;
+  display: none;
+}
+
+/* ========== ALERTA (MELHORADO) ========== */
+.alert {
+  color: var(--warn);
+  background-color: rgba(231, 76, 60, 0.1); /* Fundo sutil */
+  border: 2px solid var(--warn);
+  padding: 15px;
+  border-radius: 12px;
+  text-align: center;
+  font-weight: 700;
+  font-size: 1rem;
+  display: none;
+  margin-top: 10px;
+  line-height: 1.4;
+  box-shadow: 0 0 10px rgba(231, 76, 60, 0.5);
+}
+.alert strong {
+  font-size: 1.2rem;
+  display: block;
+  margin-bottom: 5px;
+}
+
+/* ========== FOOTER ========== */
+footer {
+  margin-top: 30px;
+  text-align: center;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+/* ========== ANIMAÇÕES ========== */
+@keyframes fadeInDown {
+  from {opacity:0; transform:translateY(-15px)}
+  to {opacity:1; transform:translateY(0)}
+}
+@keyframes fadeInUp {
+  from {opacity:0; transform:translateY(15px)}
+  to {opacity:1; transform:translateY(0)}
+}
+
+/* ========== BOTÃO YOUTUBE ========== */
+.yt-btn {
+  position: fixed;
+  bottom: 25px;
+  right: 25px;
+  background: var(--warn);
+  color: #fff;
+  padding: 15px 22px;
+  border-radius: 999px;
+  font-weight: 700;
+  box-shadow: 0 4px 12px rgba(231, 76, 60, 0.5);
+  text-decoration: none;
+  transition: .3s;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.yt-btn:hover { filter: brightness(1.1); transform: scale(1.05); background: #c0392b; }
+
+</style>
+</head>
+<body>
+
+<header>
+  <h1>ALISTAMENTO PkB ELITE</h1>
+  <p>Mostre seu valor. Uma chance de construir o futuro da Família. Preencha com honra.</p>
+</header>
+
+<div class="container" id="container">
+  
+  <!-- SEÇÃO 1 -->
+  <section class="card open">
+    <div class="card-header" data-toggle>
+      <div class="card-title">🧾 Informações Básicas</div><div class="card-toggle">➖</div>
+    </div>
+    <div class="card-content">
+      <label>Idade:</label>
+      <input type="number" id="age" min="10" max="120" placeholder="Ex: 18">
+      
+      <label>Apelido / Nome no jogo:</label>
+      <input type="text" id="preferredName" placeholder="Ex: Melcky">
+      
+      <label>Recrutador:</label>
+      <input type="text" id="recruiter" placeholder="Quem te indicou">
+    </div>
+  </section>
+
+  <!-- SEÇÃO 2 -->
+  <section class="card">
+    <div class="card-header" data-toggle>
+      <div class="card-title">⚙️ Função na Família</div><div class="card-toggle">➕</div>
+    </div>
+    <div class="card-content">
+      <div class="radio-group">
+        <div class="chip"><input type="radio" name="role" id="defensor" value="🛡️ Defensor"><label for="defensor">🛡️ Defensor</label></div>
+        <div class="chip"><input type="radio" name="role" id="recrutadorRole" value="🎯 Recrutador"><label for="recrutadorRole">🎯 Recrutador</label></div>
+        <div class="chip"><input type="radio" name="role" id="conselheiro" value="🧠 Conselheiro"><label for="conselheiro">🧠 Conselheiro</label></div>
+        <div class="chip"><input type="radio" name="role" id="carisma" value="🧲 Carisma"><label for="carisma">🧲 Carisma</label></div>
+        <div class="chip"><input type="radio" name="role" id="divulgador" value="📢 Divulgador"><label for="divulgador">📢 Divulgador</label></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SEÇÃO 3 -->
+  <section class="card">
+    <div class="card-header" data-toggle>
+      <div class="card-title">📊 Atividade</div><div class="card-toggle">➕</div>
+    </div>
+    <div class="card-content">
+      <div class="radio-group">
+        <div class="chip"><input type="radio" name="activityLevel" id="baixo" value="Baixo"><label for="baixo">Baixo</label></div>
+        <div class="chip"><input type="radio" name="activityLevel" id="medio" value="Médio"><label for="medio">Médio</label></div>
+        <div class="chip"><input type="radio" name="activityLevel" id="alto" value="Alto"><label for="alto">Alto</label></div>
+      </div>
+
+      <label>Horário ativo:</label>
+      <input type="text" id="activeHours" placeholder="Ex: Noite">
+
+      <label>Tempo jogando:</label>
+      <input type="text" id="timePlaying" placeholder="Ex: 2 anos">
+
+      <label>Outras famílias:</label>
+      <textarea id="previousFamily" rows="2" placeholder="Se já fez parte de alguma."></textarea>
+    </div>
+  </section>
+
+  <!-- SEÇÃO 4 -->
+  <section class="card">
+    <div class="card-header" data-toggle>
+      <div class="card-title">💬 Informações Extras</div><div class="card-toggle">➕</div>
+    </div>
+    <div class="card-content">
+      <label>Pontos fortes:</label>
+      <textarea id="strengths" rows="2" placeholder="Ex: Comunicação, liderança..."></textarea>
+
+      <label>Objetivo na família:</label>
+      <textarea id="goal" rows="2" placeholder="O que quer alcançar aqui?"></textarea>
+    </div>
+  </section>
+
+  <!-- Alerta de erro com design melhorado -->
+  <div class="alert" id="alertText">
+    <strong>🚨 OPA! FALTOU PREENCHER ALGO! 🚨</strong>
+    Campos essenciais (Idade, Apelido, Recrutador, Função, Nível de Atividade) não podem estar vazios.
+  </div>
+
+  <button id="finalizeBtn" class="btn btn-primary" type="button">FINALIZAR E GERAR TEXTO</button>
+  <button id="copyBtn" class="btn btn-copy" type="button">📋 COPIAR TEXTO GERADO</button>
+
+  <pre id="resultText" class="result"></pre>
+</div>
+
+<footer>© 2025 Família PkB. Todos os direitos reservados.</footer>
+
+<a href="https://www.youtube.com/@ElMelcky" target="_blank" class="yt-btn">
+  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-youtube"><path d="M2.5 17a24.12 24.12 0 0 1 0-10 2 2 0 0 1 2-2h15a2 2 0 0 1 2 2 24.12 24.12 0 0 1 0 10 2 2 0 0 1-2 2h-15a2 2 0 0 1-2-2Z"/><path d="m10 15 5-3-5-3v6Z"/></svg>
+  Canal ElMelcky
+</a>
+
+<script>
+const fields = {
+  age: document.getElementById('age'),
+  recruiter: document.getElementById('recruiter'),
+  preferredName: document.getElementById('preferredName'),
+  previousFamily: document.getElementById('previousFamily'),
+  timePlaying: document.getElementById('timePlaying'),
+  strengths: document.getElementById('strengths'),
+  goal: document.getElementById('goal'),
+  activeHours: document.getElementById('activeHours')
+};
+
+function getRadioValue(name){
+  const radiosEl = document.getElementsByName(name);
+  for(let r of radiosEl) if(r.checked) return r.value;
+  return '';
+}
+
+function readData(){
+  return {
+    age: fields.age.value,
+    recruiter: fields.recruiter.value,
+    preferredName: fields.preferredName.value,
+    role: getRadioValue('role'),
+    activityLevel: getRadioValue('activityLevel'),
+    activeHours: fields.activeHours.value,
+    timePlaying: fields.timePlaying.value,
+    previousFamily: fields.previousFamily.value,
+    strengths: fields.strengths.value,
+    goal: fields.goal.value
+  };
+}
+
+function buildText(data){
+  return `𑁍ࠬܓ Formulário Família PkB : 📜 ━━━━━━━━━━━━━━━━━━
+1 ➜ Idade: ${data.age || '___'}
+2 ➜ Apelido: ${data.preferredName || '___'}
+3 ➜ Recrutador: ${data.recruiter || '___'}
+4 ➜ Função: ${data.role || '___'}
+5 ➜ Atividade: ${data.activityLevel || '___'}
+6 ➜ Horário: ${data.activeHours || '___'}
+7 ➜ Tempo jogando: ${data.timePlaying || '___'}
+8 ➜ Outras famílias: ${data.previousFamily || '___'}
+9 ➜ Pontos fortes: ${data.strengths || '___'}
+10 ➜ Objetivo: ${data.goal || '___'}
+━━━━━━━━━━━━━━━━━━`;
+}
+
+const finalizeBtn = document.getElementById('finalizeBtn');
+const copyBtn = document.getElementById('copyBtn');
+const resultText = document.getElementById('resultText');
+const alertText = document.getElementById('alertText');
+
+finalizeBtn.addEventListener('click', () => {
+  const d = readData();
+  // Verifica se todos os campos obrigatórios estão preenchidos
+  if (!d.age || !d.preferredName || !d.recruiter || !d.role || !d.activityLevel) {
+    alertText.style.display = 'block';
+    resultText.style.display = 'none';
+    copyBtn.style.display = 'none';
+    // Opcional: Adiciona um efeito de shake para chamar a atenção
+    document.getElementById('container').style.animation = 'none';
+    setTimeout(() => {
+        document.getElementById('container').style.animation = 'shake 0.5s';
+    }, 10);
+    return;
+  }
+  
+  // Se estiver tudo OK
+  alertText.style.display = 'none';
+  resultText.textContent = buildText(d);
+  resultText.style.display = 'block';
+  copyBtn.style.display = 'inline-block';
+  copyBtn.textContent = '📋 COPIAR TEXTO GERADO'; // Reseta o texto
+});
+
+copyBtn.addEventListener('click', () => {
+  // Uso de document.execCommand('copy') como fallback para garantir compatibilidade
+  const textToCopy = resultText.textContent;
+  const tempTextArea = document.createElement('textarea');
+  tempTextArea.value = textToCopy;
+  document.body.appendChild(tempTextArea);
+  tempTextArea.select();
+  try {
+    document.execCommand('copy');
+    copyBtn.textContent = '✅ COPIADO!';
+  } catch (err) {
+    console.error('Falha ao copiar:', err);
+    copyBtn.textContent = '❌ Erro ao copiar!';
+  }
+  document.body.removeChild(tempTextArea);
+
+  setTimeout(() => copyBtn.textContent = '📋 COPIAR TEXTO GERADO', 1800);
+});
+
+// Lógica de toggle para os cards
+document.querySelectorAll('[data-toggle]').forEach(h => {
+  h.addEventListener('click', () => {
+    const c = h.closest('.card');
+    const t = h.querySelector('.card-toggle');
+    const open = c.classList.toggle('open');
+    t.textContent = open ? '➖' : '➕';
+  });
+});
+
+// Adiciona a animação de shake para o alerta
+const style = document.createElement('style');
+style.textContent = `
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  20%, 60% { transform: translateX(-5px); }
+  40%, 80% { transform: translateX(5px); }
+}
+`;
+document.head.appendChild(style);
+
+</script>
+
+</body>
+</html>
